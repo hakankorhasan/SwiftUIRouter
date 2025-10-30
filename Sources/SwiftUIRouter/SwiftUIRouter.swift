@@ -20,6 +20,12 @@ public final class Router: ObservableObject {
     
     @Published public var activeFullScreen: AnyView?
     @Published public var activeFullScreenID: String?
+    
+    @Published public var activePopup: AnyView?
+    @Published public var activePopupID: String?
+
+    @Published public var activePopupBackgroundColor: Color = Color.clear
+    @Published public var activePopupCornerRadius: CGFloat = 16
 
     public var onDeepLinkReceived: ((URL) -> Void)?
     
@@ -79,6 +85,18 @@ public final class Router: ObservableObject {
     public func dismissFullScreen() {
         activeFullScreen = nil
         activeFullScreenID = nil
+    }
+    
+    public func showPopup<Content: View>(_ content: Content, backgroundColor: Color, cornerRadius: CGFloat) {
+        activePopup = AnyView(content)
+        activePopupID = UUID().uuidString
+        activePopupBackgroundColor = backgroundColor
+        activePopupCornerRadius = cornerRadius
+    }
+
+    public func dismissPopup() {
+        activePopup = nil
+        activePopupID = nil
     }
     
     public func deepLink<V: Hashable>(_ screens: [V]) {

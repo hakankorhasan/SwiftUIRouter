@@ -52,7 +52,32 @@ public struct RouteTabView<Screen: Hashable>: View {
         .fullScreenCover(item: fullScreenBinding) { wrapper in
             wrapper.view
         }
+        .overlay {
+            popupOverlay
+        }
     }
+    
+    private var popupOverlay: some View {
+        Group {
+            if let _ = router.activePopupID, let popup = router.activePopup {
+                
+                Color.black.opacity(0.4)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        router.dismissPopup()
+                    }
+                    .zIndex(1)
+                
+                
+                popup
+                    .zIndex(2)
+                    .transition(.opacity)
+                    .background(router.activePopupBackgroundColor)
+                    .cornerRadius(router.activePopupCornerRadius)
+            }
+        }
+    }
+
 
     // MARK: - Bindings
     private var tabSelectionBinding: Binding<String> {
